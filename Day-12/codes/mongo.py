@@ -1,9 +1,8 @@
 
 from pymongo import MongoClient # here Captil letter of M and C shows that MongoClient is a class .
 from pymongo.server_api import ServerApi
-
-uri = "mongodb+srv://mannat20_db_user:<password>@cluster0.8tjcfyy.mongodb.net/?appName=Cluster0"
-
+from config import MongoDB_uri
+uri = MongoDB_uri
 # Create a new client and connect to the server
 client = MongoClient(uri, server_api=ServerApi('1'))
 
