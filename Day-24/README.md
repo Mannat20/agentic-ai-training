@@ -1,8 +1,8 @@
 # Day 24 - Delegate AI: Web Search APIs & Web Scraping
 
-**Date:** 25th July 2026  
-**Training Company:** Auribises Technologies  
-**Trainer:** Mr. Ishant Kumar
+**Training Program:** Agentic AI Training
+**Organization:** Auribises Technologies
+**Day:** 24
 
 ---
 
