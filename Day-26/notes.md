@@ -1,4 +1,4 @@
-# Day 25 Notes - Flask Framework & Google Cloud Firestore
+# Day 26 Notes - Flask Framework & Google Cloud Firestore
 
 ## 1. Introduction to Flask
 
