@@ -3,7 +3,7 @@
 **Training Program:** Agentic AI Training  
 **Organization:** Auribises Technologies  
 **Day:** 22  
-**Date:** 23 July 2026
+
 
 ---
 
