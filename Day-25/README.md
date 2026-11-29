@@ -1,7 +1,8 @@
 # Day 25 - DelegatAI: Platform Enhancement & Automation
 
-**Date:** 25 July 2026  
-**Training:** Agentic AI Training – TRCS102
+**Training Program:** Agentic AI Training
+**Organization:** Auribises Technologies
+**Day:** 25
 
 ## Overview
 
