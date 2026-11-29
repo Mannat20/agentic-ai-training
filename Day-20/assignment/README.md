@@ -68,11 +68,12 @@ database.py
 
 ![Project directory](../images/day20-project-directory.png)
 
-![Configuration file](../images/day20-config-file.png)
+
+<img width="830" height="532" alt="day20-config-file" src="https://github.com/user-attachments/assets/1c42fe5f-c977-4d87-a646-cfe8d1f67242" />
+
 
 ![Contacts imported](../images/day20-contacts-import.png)
 
-(Add MongoDB Atlas `contacts` Collection Screenshot)
 
 ---
 
