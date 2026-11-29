@@ -1,211 +1,280 @@
-# Day 20 Notes
+# Day 20 Notes – ElevenLabs Conversational AI
 
 ---
 
-# Delegate AI
+# Introduction to ElevenLabs
 
-**Delegate AI** is the capstone project: an AI-powered task delegation system. The user gives a task in natural language, and the system saves it and, later, can contact the right person by calling them.
+ElevenLabs is a cloud-based platform used to create conversational AI agents that interact with users through text and voice.
 
-It combines everything learned so far:
+It provides features such as:
+- AI Agent Configuration
+- Knowledge Base
+- Guardrails
+- Voice Configuration
+- API Integration
 
-| Technology | Role in the Project |
-|------------|---------------------|
-| OpenAI | Understands requests and chooses actions (Function Calling) |
-| MongoDB Atlas | Stores tasks and contacts |
-| Streamlit | User interface |
-| ElevenLabs | Voice and AI calling agent |
-| Twilio | Telephony (planned for later sessions) |
+### Traditional Chatbot vs. ElevenLabs
 
-Planned features: contact management, task scheduling, AI calling agents, voice interactions and automation workflows.
-
----
-
-# Project Directory
-
-The application is **not** written in one big file. Each module has one responsibility.
-
-```
-Proxy/
-├── .env                 # secrets (never pushed to GitHub)
-├── contacts.json        # sample contacts
-├── config.py            # settings and service clients
-├── database.py          # DBHelper and contact import
-├── ai.py                # AI processing (later sessions)
-├── contacts.py          # contact management
-└── calling.py           # calling functionality (later sessions)
-```
-
-Benefits of splitting the project:
-
-- Each file is small and easy to understand.
-- A bug is easier to locate.
-- New features can be added as new modules.
-- Several people can work on different files.
-
-<img width="350" height="300" alt="day20-project-directory" src="https://github.com/user-attachments/assets/1656fbce-9303-4c19-a60e-7ae9d6a9edc0" />
-
+| Traditional Chatbot | ElevenLabs |
+|---|---|
+| Conversation logic managed in application code. | Agent configured on a hosted platform. |
+| Developer manages context and responses. | Platform manages much of the conversation workflow. |
+| Requires more custom implementation. | Provides ready-to-configure agent capabilities. |
 
 ---
 
-# Configuration (config.py)
-<img width="830" height="532" alt="day20-config-file" src="https://github.com/user-attachments/assets/fb44ec3f-6614-49c9-b29c-c768f47e54de" />
+# Guardrails
 
-### Step by step
+**Guardrails** are predefined rules and restrictions that control an AI agent's behaviour.
 
-1. `load_dotenv()` reads the `.env` file and puts its values into the environment.
-2. `os.getenv("NAME")` reads one value; the secret is **not** in the source code.
-3. The MongoDB connection string is built from its parts using an f-string.
-4. The OpenAI and ElevenLabs clients are created **once** here, and other files import them.
+They establish boundaries that determine which requests an agent should handle and which it should reject.
 
-### The .env file
+### Example
 
-```
-OPENAI_API_KEY=...
-ELEVENLABS_API_KEY=...
-MONGODB_USERNAME=...
-MONGODB_PASSWORD=...
-```
+A hospital chatbot can answer:
+- Doctor availability
+- Appointment details
+- Hospital services
 
-- Add `.env` to `.gitignore` so it never reaches GitHub.
-- Install the package with `pip install python-dotenv`.
-- Use your **own** database name in `DB_NAME`.
+It should restrict:
+- Unauthorized information access
+- Harmful requests
+- Unrelated queries
 
-
-
+### Benefits
+- Improves AI safety.
+- Prevents inappropriate responses.
+- Restricts out-of-scope conversations.
+- Protects sensitive information.
+- Maintains organizational policies.
 
 ---
 
-# DBHelper (database.py)
+# Knowledge Base
 
-```python
-from pymongo import MongoClient
-from pymongo.server_api import ServerApi
-from config import MONGODB_URI, DB_NAME
-import json
+A **Knowledge Base** is a collection of documents and reference materials that an AI agent can use to answer project-specific questions.
 
-mongo_client = MongoClient(MONGODB_URI, server_api=ServerApi('1'))
-db = mongo_client[DB_NAME]
-tasks_collection = db['tasks']
-contacts_collection = db['contacts']
+### Examples
+- Project documentation
+- Company policies
+- FAQs
+- User manuals
+- Product specifications
 
-class DBHelper:
+### Working
 
-    def __init__(self, db_name='jai2026'):
-        self.client = mongo_client
-        self.db = self.client[db_name]
-
-    def select_collection(self, collection_name='users'):
-        self.collection = self.db[collection_name]
-
-    def save(self, document):
-        self.collection.insert_one(document)
-
-    def save_many(self, document):
-        self.collection.insert_many(document)
-
-    def retrieve(self, condition=None):
-        if condition is None:
-            condition = {}
-        return list(self.collection.find(condition))
-
-    def update(self, condition=None, document_to_update=None):
-        return self.collection.update_one(condition, {'$set': document_to_update})
-
-    def delete(self, condition):
-        return self.collection.delete_one(condition)
+```text
+User Question
+      ↓
+   AI Agent
+      ↓
+Search Knowledge Base
+      ↓
+Retrieve Relevant Information
+      ↓
+Generate Response
 ```
 
-### What changed from earlier days
+### Benefits
+- Provides project-specific information.
+- Improves response relevance.
+- Reduces repeated information in prompts.
+- Supports organization-specific applications.
 
-| Before | Now |
-|--------|-----|
-| The connection string was written inside the helper | It is imported from `config.py` |
-| A new client was made for every helper object | One shared `mongo_client` is reused |
-| Only `save()` for one document | New `save_many()` using `insert_many()` |
+### Guardrails vs. Knowledge Base
 
-| Method | MongoDB Call |
-|--------|--------------|
-| `save()` | `insert_one()` |
-| `save_many()` | `insert_many()` (a list of documents) |
-| `retrieve()` | `find()` converted to a list |
-| `update()` | `update_one()` with `$set` |
-| `delete()` | `delete_one()` |
-
-<img width="642" height="1056" alt="day20-database-helper" src="https://github.com/user-attachments/assets/05612e9e-deb0-4d8c-8e74-b3713a6ab5eb" />
-
+| Guardrails | Knowledge Base |
+|---|---|
+| Controls agent behaviour. | Supplies reference information. |
+| Defines restrictions. | Provides project knowledge. |
+| Focuses on safety and boundaries. | Focuses on information retrieval. |
 
 ---
 
-# Contact Management
+# ElevenLabs Developer Dashboard
 
-Before the AI can call someone, it needs a list of contacts.
+The Developer Dashboard is used to create and manage conversational AI agents.
 
-### contacts.json
+### Agent Creation Steps
 
-```json
-{
-  "contacts": [
-    { "name": "...", "phone": "..." },
-    { "name": "...", "phone": "..." }
-  ]
-}
+1. Open ElevenLabs Dashboard.
+2. Navigate to Conversational AI.
+3. Create a new agent.
+4. Assign an agent name.
+5. Configure agent instructions.
+6. Save the agent.
+7. Obtain the Agent ID.
+
+### API Key
+
+An API Key is an authentication credential that allows an application to communicate securely with ElevenLabs.
+
+### Agent ID
+
+An Agent ID is a unique identifier used to select the particular conversational agent.
+
+### API Key vs. Agent ID
+
+| API Key | Agent ID |
+|---|---|
+| Authenticates access. | Identifies the agent. |
+| Acts as a credential. | Acts as an identifier. |
+| Must remain secret. | Used in agent configuration. |
+
+**Security:** API Keys should never be exposed in public repositories or committed source files.
+
+---
+
+# Twilio Integration
+
+**Twilio** is a cloud communication platform that provides programmable communication services.
+
+It can be integrated with ElevenLabs to enable AI agents to communicate with users through telephone calls.
+
+### Working
+
+```text
+Customer
+    ↓
+Twilio Phone Number
+    ↓
+ElevenLabs AI Agent
+    ↓
+AI-Generated Response
 ```
 
-The file holds a key `contacts` whose value is a **list of contact dictionaries**. Use your own sample names and numbers.
+### Applications
+- AI Virtual Receptionists
+- Automated Customer Support
+- Appointment Booking
+- Voice-Based Assistance
 
-### Import function
+*Note: Twilio integration was introduced theoretically during this session.*
 
-```python
-def save_contacts():
-    file = open('contacts.json', 'r')
-    contacts = file.read()
-    contacts_dictionary = json.loads(contacts)
-    print(contacts_dictionary, type(contacts_dictionary))
-    contacts_to_save = contacts_dictionary['contacts']
-    db = DBHelper()
-    db.select_collection('contacts')
-    db.save_many(contacts_to_save)
+---
+
+# Streamlit Chat Interface
+
+The practical objective was to create a Streamlit application connected to an ElevenLabs Conversational AI agent using the Python SDK.
+
+### Technologies Used
+
+- Python
+- Streamlit
+- ElevenLabs Python SDK
+- Conversational AI API
+
+### Application Workflow
+
+```text
+User
+  ↓
+Streamlit Interface
+  ↓
+Python Application
+  ↓
+ElevenLabs SDK
+  ↓
+ElevenLabs AI Agent
+  ↓
+Generated Response
+  ↓
+Streamlit Interface
 ```
 
-### Step by step
+### Important Components
 
-1. Open and read the JSON file (Day 11).
-2. `json.loads()` converts the text into a Python dictionary (Day 11).
-3. `contacts_dictionary['contacts']` picks the list of contacts.
-4. Select the `contacts` collection.
-5. `save_many()` inserts every contact in one call.
+**1. ElevenLabs Client**
 
-Why JSON? New contacts can be added or changed in the file without changing the code.
+Initializes the SDK client using API authentication.
 
-<img width="455" height="243" alt="day20-contacts-import" src="https://github.com/user-attachments/assets/aceeb212-f789-4f67-8815-5645c381c09c" />
+**2. Conversation**
 
+Manages communication between the application and the configured AI agent.
 
----
+**3. ConversationInitiationData**
 
-# Things to Revisit
+Provides conversation configuration, including the text-only setting.
 
-- Running `save_contacts()` twice inserts the **same contacts again**, because `insert_many()` does not check for duplicates. Clear the collection or check before importing.
-- Use `with open(...)` so the file is closed automatically (Day 11).
-- Never push `.env`, API keys or database passwords to GitHub.
+**4. Callback Function**
+
+Receives agent response events and allows the application to handle them.
 
 ---
 
-# Class Activity
+# Streamlit Session State
 
-- Created the Delegate AI project directory and source files.
-- Installed all required Python dependencies.
-- Configured OpenAI, ElevenLabs and MongoDB using environment variables.
-- Implemented the reusable MongoDB helper class.
-- Imported contact information from a JSON file into MongoDB Atlas.
+`st.session_state` stores information across Streamlit application reruns.
+
+It is useful because Streamlit reruns the application whenever users interact with widgets.
+
+### Usage in the Session
+
+- Stores the conversation object.
+- Maintains previous chat messages.
+- Prevents unnecessary conversation reinitialization.
+
+### Message Structure
+
+Each chat message contains:
+
+| Attribute | Purpose |
+|---|---|
+| `role` | Identifies the speaker. |
+| `content` | Stores the message text. |
+
+### Benefits
+- Maintains chat history.
+- Preserves session information.
+- Supports interactive applications.
+- Avoids unnecessary reinitialization.
 
 ---
 
-# Next Session
+# Callback Functions
 
-The next session will build the user interface for Delegate AI and an AI-powered task manager with OpenAI Function Calling in a Streamlit chat interface.
+A **callback function** is a function passed to another component so that it can execute when a particular event occurs.
+
+In this session, callbacks were used to handle responses received from the ElevenLabs agent.
+
+### Workflow
+
+```text
+User Sends Message
+       ↓
+ElevenLabs Agent
+       ↓
+Response Generated
+       ↓
+Callback Function
+       ↓
+Response Handling
+       ↓
+Application Interface
+```
+
+### Benefits
+- Handles external events.
+- Separates response-handling logic.
+- Supports asynchronous workflows.
+- Improves application modularity.
 
 ---
 
 # Summary
 
-Today's session laid the foundation of Delegate AI: a modular project structure, secure configuration with environment variables, a reusable database helper, and contacts imported from JSON into MongoDB Atlas.
+Today's session focused on ElevenLabs Conversational AI and its integration with Streamlit.
+
+Key concepts learned:
+
+1. ElevenLabs agent configuration.
+2. Guardrails for controlling AI behaviour.
+3. Knowledge Base for project-specific information.
+4. API Key authentication and Agent IDs.
+5. Introduction to Twilio integration.
+6. ElevenLabs Python SDK.
+7. Text-only conversation configuration.
+8. Streamlit Session State.
+9. Callback functions for handling AI responses.
+
+The session provided an understanding of connecting hosted conversational AI agents with Python applications.
