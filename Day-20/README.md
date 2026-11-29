@@ -1,76 +1,70 @@
 # Day 20 - Delegate AI: Project Foundation and Contact Management
 
-**Training Program:** Agentic AI Training
-
-**Organization:** Auribises
-
+**Training Program:** Agentic AI Training  
+**Organization:** Auribises Technologies  
 **Day:** 20
 
 ---
 
-# 📖 Session Overview
+## 📖 Session Overview
 
-The twentieth day marked the start of the capstone project, **Delegate AI**.
+The twentieth day marked the beginning of the capstone project, **Delegate AI**.
 
-Instead of learning one concept at a time, the project combines everything learned so far into one application. This session built the foundation: the project directory was organized into modules, all external services were configured through environment variables, a reusable MongoDB helper class was written, and a list of contacts was imported from a JSON file into MongoDB Atlas. These contacts will be used later when the AI agent makes calls.
+This session focused on building the project's foundation by organizing the application into modules, configuring external services using environment variables, creating a reusable MongoDB helper class, and importing contacts from a JSON file into MongoDB Atlas.
 
----
-
-# 📚 Topics Covered
-
-## Project Structure
-
-- Splitting the Application into Several Python Modules
-- Separate Files for Configuration, Database, AI, Contacts and Calling
-- Installing the Required Dependencies
+These contacts will be used later by the AI agent to perform calling tasks.
 
 ---
 
-## Configuration
+## 📚 Topics Covered
 
-- Environment Variables
-- `python-dotenv` and `load_dotenv()`
-- `os.getenv()`
-- Creating the OpenAI, ElevenLabs and MongoDB Clients in One Place
+### 1. Project Structure
+- Organizing a Python application into multiple modules.
+- Separating configuration, database, AI, contacts, and calling functionalities.
+- Installing the required dependencies.
+
+### 2. Configuration
+- Understanding environment variables.
+- Using `python-dotenv` and `load_dotenv()`.
+- Accessing environment variables using `os.getenv()`.
+- Configuring OpenAI, ElevenLabs, and MongoDB clients in one place.
+
+### 3. Database Initialization
+- Creating a reusable `DBHelper` class.
+- Working with MongoDB collections: `tasks` and `contacts`.
+- Understanding database operations:
+  - `save()`
+  - `save_many()`
+  - `retrieve()`
+  - `update()`
+  - `delete()`
+
+### 4. Contact Management
+- Storing contacts in a JSON file.
+- Reading and parsing JSON data using `json.loads()`.
+- Importing multiple documents into MongoDB using `insert_many()`.
 
 ---
 
-## Database Initialization
-
-- `DBHelper` Class (Reusable)
-- Collections `tasks` and `contacts`
-- `save()`, `save_many()`, `retrieve()`, `update()`, `delete()`
-
----
-
-## Contact Management
-
-- Contacts Stored in a JSON File
-- Reading and Parsing the File with `json.loads()`
-- Importing Many Documents using `insert_many()`
-
----
-
-# 🎯 Learning Outcomes
+## 🎯 Learning Outcomes
 
 By the end of this session, I learned:
 
-- How a real Python project is organized into modules.
-- Why configuration must be separate from application logic.
-- How to keep API keys and passwords out of the source code.
-- How to design a reusable database helper.
-- How to load initial data from a JSON file into MongoDB.
+- How to organize a Python project into separate modules.
+- Why configuration should be separated from application logic.
+- How to protect API keys and credentials using environment variables.
+- How to create a reusable database helper class.
+- How to import initial data from a JSON file into MongoDB.
 
 ---
 
-# 📂 Folder Structure
+## 📂 Folder Structure
 
-```
-Day-20
+```text
+Day-20/
 │
 ├── README.md
 ├── Notes.md
-├── code/                      # add your Delegate AI project files here
 ├── assignment/
 │   └── README.md
 └── images/
@@ -82,25 +76,23 @@ Day-20
 
 ---
 
-# 🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 - Python 3
-- `python-dotenv`
+- python-dotenv
 - OpenAI API
 - ElevenLabs
-- MongoDB Atlas and `pymongo`
+- MongoDB Atlas
+- PyMongo
 - JSON
 - Visual Studio Code
-- Git
-- GitHub
+- Git and GitHub
 
 ---
 
-# 📌 Key Takeaways
+## 📌 Key Takeaways
 
-- A modular structure makes a project easier to maintain, debug and extend.
-- Secrets belong in a `.env` file, which must be listed in `.gitignore`.
-- A single configuration module gives every other file the same clients.
-- JSON files are a simple way to load initial data.
-
----
+- A modular project structure makes applications easier to maintain, debug, and extend.
+- API keys and sensitive credentials should be stored in a `.env` file and excluded through `.gitignore`.
+- A centralized configuration module makes service clients reusable across the application.
+- JSON files provide a simple way to store and import initial data into a database.
