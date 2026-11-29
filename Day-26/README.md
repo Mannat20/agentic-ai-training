@@ -1,4 +1,4 @@
-# Day 25 - Python Microservices with Flask & Google Cloud Firestore
+# Day 26 - Python Microservices with Flask & Google Cloud Firestore
 
 **Date:** 29 July 2026  
 **Training:** Agentic AI Training – TRCS102
