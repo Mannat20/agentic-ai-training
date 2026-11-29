@@ -1,10 +1,8 @@
 # Day 27 - Introduction to Docker & Containerization
 
-**Date:** 30th July 2026  
-**Duration:** 2 Hours  
-**Training Company:** Auribises Technologies  
-**Trainer:** Mr. Ishant Kumar
-
+**Training Program:** Agentic AI Training
+**Organization:** Auribises Technologies
+**Day:** 27
 ---
 
 ## Session Overview
