@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Agentic AI Training Diary</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Markdown support -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">✦ Training Diary</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#journey">My Journey</a>
+            <a id="githubLink" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <p class="tag">SUMMER TRAINING 2026</p>
+
+        <h1>Agentic AI with Python</h1>
+
+        <p class="subtitle">
+            Documenting my learning journey, one day at a time.
+        </p>
+
+        <div class="hero-details">
+            <p>Organization: Auribises Technologies</p>
+            <p>Student: Mannat Kaur | GNDEC Ludhiana</p>
+        </div>
+
+        <a href="#journey" class="primary-btn">
+            Explore My Journey
+        </a>
+
+        <p id="syncStatus">Connecting to GitHub...</p>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2 id="totalDays">0</h2>
+            <p>Total Days</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="completedDays">0</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="progress">0%</h2>
+            <p>Training Progress</p>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Daily Learning Journey -->
+    <section class="journey" id="journey">
+
+        <div class="section-heading">
+            <div>
+                <p class="tag">DOCUMENTATION</p>
+                <h2>My Daily Learning Journey</h2>
+                <p>All entries are fetched directly from GitHub.</p>
+            </div>
+
+            <button id="refreshBtn">↻ Refresh</button>
+        </div>
+
+        <!-- Search and Sort -->
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search topics, concepts and days..."
+            >
+
+            <select id="sortSelect">
+                <option value="newest">Day 01 → Day 30</option>
+                <option value="oldest">Day 30 → Day 01</option>
+            </select>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-layout">
+
+            <aside class="day-list" id="dayList">
+                Loading your training entries...
+            </aside>
+
+            <main class="reader" id="reader">
+
+                <div class="welcome">
+                    <h2>Welcome to My Training Diary!</h2>
+                    <p>Select a day to explore what I learned.</p>
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built with curiosity, consistency and code.</p>
+
+        <a id="footerGithub" target="_blank" rel="noopener">
+            View Source on GitHub ↗
+        </a>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
