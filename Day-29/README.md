@@ -66,6 +66,6 @@ Contacts are **saved in lowercase** in the database, while typed commands can be
 
 ## ➡️ Next
 
-Day 17 – Testing and deployment.
+Day 30 – Testing and deployment.
 
-📝 Detailed notes: [Day-16-Notes.md](Day-16-Notes.md)
+
