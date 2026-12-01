@@ -1,0 +1,417 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0e1728;
+    --card: #1d2b42;
+    --border: #34445e;
+    --text: #f5f7fb;
+    --muted: #aebbd0;
+    --blue: #2867e8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Navigation */
+
+.navbar {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101b2e;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: radial-gradient(
+        circle,
+        #243b61,
+        #0e1728 70%
+    );
+}
+
+.tag {
+    color: #83aaff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 20px 0;
+}
+
+.subtitle {
+    color: #c3cede;
+    font-size: 17px;
+}
+
+.hero-details {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.primary-btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 25px;
+    background: var(--blue);
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+}
+
+#syncStatus {
+    margin-top: 18px;
+    color: #9cacc2;
+    font-size: 12px;
+}
+
+/* Statistics */
+
+.stats {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--muted);
+}
+
+.progress-track {
+    height: 5px;
+    background: #40516c;
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: #55c9bd;
+    transition: width 0.4s;
+}
+
+/* Journey */
+
+.journey {
+    max-width: 1100px;
+    margin: 85px auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.section-heading p:not(.tag) {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+button, input, select {
+    padding: 12px 15px;
+    background: #1a2940;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #294365;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Content layout */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.day-list,
+.reader {
+    background: #152238;
+    border: 1px solid #293750;
+    border-radius: 13px;
+    min-height: 450px;
+    padding: 18px;
+}
+
+.day-list {
+    max-height: 750px;
+    overflow-y: auto;
+}
+
+/* Day buttons */
+
+.day-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.day-button.active {
+    background: #263d60;
+    border-color: #42669b;
+}
+
+.day-button strong {
+    display: block;
+}
+
+.day-button small {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* Reader */
+
+.reader h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.reader-meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.tab.active {
+    background: var(--blue);
+}
+
+/* Markdown content */
+
+.markdown {
+    overflow-wrap: anywhere;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+    margin: 22px 0 12px;
+    color: white;
+}
+
+.markdown p,
+.markdown li {
+    margin: 10px 0;
+    color: #d0d9e7;
+}
+
+.markdown ul,
+.markdown ol {
+    padding-left: 25px;
+}
+
+.markdown a {
+    color: #8db5ff;
+}
+
+.markdown img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.markdown pre {
+    background: #09111e;
+    padding: 15px;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.markdown code {
+    font-family: Consolas, monospace;
+}
+
+.markdown table {
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+}
+
+.markdown td,
+.markdown th {
+    border: 1px solid #40516c;
+    padding: 9px;
+}
+
+.markdown blockquote {
+    border-left: 3px solid var(--blue);
+    padding-left: 15px;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px 7%;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a {
+    color: #8db5ff;
+    text-decoration: none;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .stats {
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .stat-card {
+        padding: 15px 5px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .journey {
+        margin-top: 60px;
+        padding: 0 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .day-list {
+        min-height: 0;
+        max-height: 200px;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    #searchInput {
+        width: 100%;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
