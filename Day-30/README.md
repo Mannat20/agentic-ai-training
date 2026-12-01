@@ -32,7 +32,7 @@ The final stage of the project: verify that every feature works end to end, fix 
 | Listening | 🔊 Listen button plays audio for summary / transcript |
 | UI | Dark/light toggle, layout, responsiveness |
 
-Full test cases are in [Day-17-Notes.md](Day-17-Notes.md).
+Full test cases are in [Day-30-Notes.md](Day-30-Notes.md).
 
 ---
 
@@ -46,7 +46,7 @@ Full test cases are in [Day-17-Notes.md](Day-17-Notes.md).
 6. Ran a smoke test on the live app.
 
 **Repository:** https://github.com/Mannat20/Proxy
-**Live app:** _add link here_
+**Live app:** https://mannat.streamlit.app/
 
 ---
 
