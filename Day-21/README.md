@@ -1,73 +1,113 @@
-# **Day 21 – Agentic Task Manager**
+# Day 21 - DelegatAI: Task Delegation Agent and Project Setup
 
-## **Overview**
+**Training Program:** Agentic AI Training  
+**Organization:** Auribises Technologies  
+**Day:** 21  
 
-On Day 21, I explored the development of an AI-powered task management system using agentic AI concepts. The focus was on understanding how an AI agent can interpret natural-language instructions, invoke appropriate functions, and interact with a database to perform task-related operations.
 
-## **Topics Covered**
+---
 
-### **1. Streamlit Interface**
+# 📖 Session Overview
 
-- Building an interactive chat interface using Streamlit.
-- Accepting natural-language instructions from users.
-- Displaying responses in a conversational format.
+The twenty-first day focused on initializing **DelegatAI**, an AI-powered task delegation application. The session covered project planning, modular architecture, Python environment setup, Git configuration, secure credential management, and MongoDB integration.
 
-**Screenshot:** Add the screenshot of the Streamlit application interface here.
+A JSON-based contact list was also created and imported into MongoDB Atlas using PyMongo.
 
-### **2. Task Management**
+---
 
-- Understanding task creation and management through user instructions.
-- Processing user requests to identify the required task operations.
-- Managing task-related information through the agent.
+# 📚 Topics Covered
 
-**Screenshot:** Add the screenshot showing task creation, task listing, or task management.
+## Project Initialization
+- DelegatAI Project Overview
+- Modular Software Architecture
+- Python Virtual Environment (`venv`)
+- Project Directory Structure
 
-### **3. OpenAI Function Calling**
+---
 
-- Understanding the concept of function calling in LLMs.
-- Connecting AI-generated decisions with predefined functions.
-- Selecting and executing appropriate functions based on user instructions.
+## Git and Dependency Configuration
+- Git Repository Initialization
+- Connecting a Remote GitHub Repository
+- `.gitignore` Configuration
+- `requirements.txt` and Dependency Installation
 
-**Screenshot:** Add the screenshot showing function calling or its execution output.
+---
 
-### **4. MongoDB Integration**
+## Configuration Management
+- Environment Variables
+- `.env` File
+- `python-dotenv` and `load_dotenv()`
+- Configuration Module (`config.py`)
+- API Client Initialization
 
-- Understanding database integration in an AI-powered application.
-- Storing and retrieving task-related information using MongoDB.
-- Connecting task management operations with database functionality.
+---
 
-**Screenshot:** Add the screenshot of the MongoDB collection containing task records.
+## Database Management
+- MongoDB Atlas
+- PyMongo
+- Reusable `DBHelper` Class
+- Database Abstraction Layer
+- CRUD Operations and Batch Insertion
 
-## **Workflow**
+---
 
+## JSON Processing
+- JSON Data Structure
+- Reading JSON Files using Python
+- Contact List Management
+- Batch Import using `insert_many()`
+
+---
+
+# 🎯 Learning Outcomes
+
+By the end of this session, I learned:
+
+- How to initialize and organize a Python project.
+- Why modular architecture is important.
+- How to create and manage virtual environments.
+- How to configure Git and connect a remote repository.
+- How to protect credentials using environment variables.
+- How to organize application configuration in `config.py`.
+- How a database helper simplifies MongoDB operations.
+- How to read JSON data and import multiple records into MongoDB Atlas.
+
+---
+
+# 📂 Folder Structure
+
+```text
+Day-21/
+│
+├── README.md
+├── Notes.md
+├── assignment/
+│   └── README.md
+└── images/
 ```
-User Input
-    ↓
-Streamlit Interface
-    ↓
-OpenAI LLM
-    ↓
-Function Calling
-    ↓
-Task Management Functions
-    ↓
-MongoDB Database
-    ↓
-Response to User
-```
 
-**Screenshot (Optional):** Add a workflow diagram or complete application execution screenshot.
+---
 
-## **Key Learnings**
+# 🛠️ Technologies Used
 
-- Understood the role of Streamlit in developing interactive AI applications.
-- Learned how OpenAI Function Calling enables LLMs to interact with external functions.
-- Explored database integration using MongoDB.
-- Understood how natural-language instructions can be converted into executable task operations.
-- Gained insight into the practical implementation of agentic AI systems.
+- Python 3
+- MongoDB Atlas
+- PyMongo
+- JSON
+- Streamlit
+- Google GenAI
+- ElevenLabs
+- python-dotenv
+- Git and GitHub
+- Visual Studio Code
 
-## **Conclusion**
+---
 
-Day 21 provided practical insights into building an AI-powered task management system by combining conversational interfaces, LLM-based function calling, and database integration.
+# 📌 Key Takeaways
 
-*Note: The implementation and source code for this project are maintained separately in the [Proxy repository](https://github.com/Mannat20/Proxy?utm_source=chatgpt.com).*
+- Modular architecture improves code organization and maintainability.
+- Virtual environments help isolate project dependencies.
+- `.gitignore` prevents sensitive and unnecessary files from being pushed to GitHub.
+- Environment variables keep credentials separate from application code.
+- A reusable database helper simplifies database operations.
+- JSON provides a convenient way to store and import structured data.
